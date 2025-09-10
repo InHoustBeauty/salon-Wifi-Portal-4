@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Ruiz Salon — Guest Wi-Fi Portal
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div class="wrap brand">
+    <div class="logo">
+     <img alt="Ruiz Salon logo" src="assets/logo.png"/>
+    </div>
+    <div class="wifi">
+     📶 Connected to
+     <strong>
+      RUIZ-Guest
+     </strong>
+    </div>
+    <section class="loyalty card">
+     <h2>
+      Join Aveda Plus Rewards
+     </h2>
+     <a class="btn" href="https://www.aveda.com/aveda-plus-rewards-program">
+      Sign Up at Aveda.com
+     </a>
+    </section>
+    <section class="card">
+     <h2>
+      Follow Us on Instagram
+     </h2>
+     <iframe allowtransparency="true" frameborder="0" height="500" src="https://www.instagram.com/p/CwYvTx4OlNZ/embed" width="100%">
+     </iframe>
+    </section>
+   </div>
+  </header>
+  <main class="wrap">
+   <section class="hero">
+    <div class="offer">
+     <h1>
+      Welcome to Ruiz Salon Wi-Fi
+     </h1>
+     <p>
+      Enjoy
+      <u>
+       10% off
+      </u>
+      today’s featured sets when you shop on Wi-Fi. Browse stylist picks, join loyalty, and check out from your phone — we’ll bag it at the front desk.
+     </p>
+     <div class="cta-row">
+      <button class="btn" onclick="scrollToId('shop')">
+       🛍️ Shop Staff Picks
+      </button>
+      <button class="btn secondary" onclick="scrollToId('loyalty')">
+       ⭐ Join Loyalty
+      </button>
+      <button class="btn secondary" onclick="scrollToId('refer')">
+       👯 Refer a Friend
+      </button>
+     </div>
+     <a class="btn" href="#">
+      Book Your Appointment
+     </a>
+    </div>
+    <div class="card">
+     <div class="quick-actions">
+      <div class="qa">
+       <div class="icon">
+        🛒
+       </div>
+       <div>
+        <strong>
+         Shop while you relax
+        </strong>
+        <span>
+         Add to bag here. We’ll have it ready at checkout.
+        </span>
+       </div>
+      </div>
+      <div class="qa">
+       <div class="icon">
+        ⭐
+       </div>
+       <div>
+        <strong>
+         Earn points
+        </strong>
+        <span>
+         1 point per $1. Welcome bonus: 50 pts.
+        </span>
+       </div>
+      </div>
+      <div class="qa">
+       <div class="icon">
+        💬
+       </div>
+       <div>
+        <strong>
+         Stylist recommendations
+        </strong>
+        <span>
+         Your stylist’s picks appear below.
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="products card" id="shop" style="margin-top:24px">
+    <div class="toolbar">
+     <h2>
+      Staff Picks
+     </h2>
+     <div style="display:flex; gap:8px; align-items:center;">
+      <span class="tag">
+       Today only: 10% off bundles
+      </span>
+      <span class="tag">
+       Free mini with 2+ items
+      </span>
+      <select id="filter" onchange="render()">
+       <option value="All">
+        All Families
+       </option>
+       <option>
+        Invati
+       </option>
+       <option>
+        Botanical Repair
+       </option>
+       <option>
+        Nutriplenish
+       </option>
+       <option>
+        Scalp Solutions
+       </option>
+       <option>
+        Smooth Infusion
+       </option>
+       <option>
+        Be Curly
+       </option>
+       <option>
+        Styling
+       </option>
+      </select>
+     </div>
+    </div>
+    <div class="grid" id="grid">
+    </div>
+   </section>
+   <section class="loyalty card" id="loyalty" style="margin-top:24px">
+    <h2>
+     Join Ruiz Rewards (15 seconds)
+    </h2>
+    <form onsubmit="return join(event)">
+     <input id="name" placeholder="Full name" required="" type="text"/>
+     <input id="email" placeholder="Email address" required="" type="email"/>
+     <button class="submit" type="submit">
+      Join &amp; Get 50 pts
+     </button>
+    </form>
+    <div class="fine">
+     By joining, you agree to receive occasional emails/texts from Ruiz Salon. Opt out anytime.
+    </div>
+    <div class="fine hidden" id="join-success" style="color:#1f1f1f; font-weight:600; margin-top:10px;">
+     You’re in! 50 points added — check your inbox for your welcome gift.
+    </div>
+   </section>
+   <section class="referrals card" id="refer" style="margin-top:24px">
+    <h2>
+     Refer a Friend
+    </h2>
+    <p style="margin-top:0">
+     Share your link — your friend gets
+     <strong>
+      $10 off
+     </strong>
+     , you earn
+     <strong>
+      100 pts
+     </strong>
+     when they book.
+    </p>
+    <div class="share">
+     <input id="refLink" readonly="" type="text" value="https://ruizsalon.example/refer/MERYL123"/>
+     <button class="btn" onclick="copy()">
+      Copy Link
+     </button>
+     <button class="btn secondary" onclick="toast('QR code opened')">
+      Show QR
+     </button>
+    </div>
+    <div class="fine">
+     Pro tip: save the link in Notes to share anytime.
+    </div>
+   </section>
+  </main>
+  <button class="cart-fab" onclick="openCart()">
+   🧺 View Cart
+   <span class="badge" id="cart-count">
+    0
+   </span>
+  </button>
+  <div class="modal" id="cart-modal" onclick="if(event.target.id==='cart-modal') closeCart()">
+   <div class="sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+     <h3>
+      Pickup Cart
+     </h3>
+     <button class="btn ghost" onclick="closeCart()">
+      Close
+     </button>
+    </div>
+    <table id="cart-table">
+     <thead>
+      <tr>
+       <th>
+        Product
+       </th>
+       <th>
+        Code
+       </th>
+       <th class="right">
+        Price
+       </th>
+       <th class="right">
+        Qty
+       </th>
+       <th class="right">
+        Line
+       </th>
+       <th>
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+     </tbody>
+    </table>
+    <div class="right" style="margin-top:6px; font-weight:700;">
+     Subtotal: $
+     <span id="subtotal">
+      0.00
+     </span>
+    </div>
+    <div class="grid-2" style="margin-top:12px">
+     <input id="guest-name" placeholder="Guest name"/>
+     <input id="guest-phone" placeholder="Mobile (for pickup text)"/>
+    </div>
+    <div class="grid-2" style="margin-top:8px">
+     <input id="stylist" placeholder="Stylist (optional)"/>
+     <input id="chair" placeholder="Chair # (optional)"/>
+    </div>
+    <div class="actions">
+     <button class="btn" onclick="clearCart()">
+      Clear Cart
+     </button>
+     <div style="display:flex; gap:10px;">
+      <button class="btn secondary" onclick="createTicket(false)">
+       Create Ticket (Preview)
+      </button>
+      <button class="btn" onclick="createTicket(true)">
+       Create &amp; Print Ticket
+      </button>
+     </div>
+    </div>
+    <div class="fine" style="margin-top:8px">
+     Front desk: bag items, apply any promos at POS, and attach this ticket to the order.
+    </div>
+   </div>
+  </div>
+  <footer>
+   <div>
+    © Ruiz Salon • Austin, TX
+   </div>
+   <div class="legal">
+    <a href="#">
+     Privacy
+    </a>
+    <a href="#">
+     Terms
+    </a>
+    <a href="#">
+     Contact
+    </a>
+   </div>
+  </footer>
+  <script>
+   const PRODUCTS = [{name:'Invati Ultra Advanced Exfoliating Shampoo', price:34.00, tag:'Thinning', family:'Invati', code:'INV-SHAM'},
+        {name:'Invati Ultra Advanced Thickening Conditioner', price:36.00, tag:'Thinning', family:'Invati', code:'INV-COND'},
+        {name:'Invati Ultra Advanced Scalp Serum', price:70.00, tag:'Leave-in', family:'Invati', code:'INV-SER'},
+        {name:'Botanical Repair Strengthening Shampoo', price:37.00, tag:'Bond-building', family:'Botanical Repair', code:'BR-SHAM'},
+        {name:'Botanical Repair Strengthening Conditioner', price:39.00, tag:'Bond-building', family:'Botanical Repair', code:'BR-COND'},
+        {name:'Botanical Repair Intensive Masque (Light)', price:49.00, tag:'Mask', family:'Botanical Repair', code:'BR-MASK-L'},
+        {name:'Nutriplenish Shampoo (Deep Moisture)', price:37.00, tag:'Hydration', family:'Nutriplenish', code:'NP-SHAM-D'},
+        {name:'Nutriplenish Conditioner (Deep Moisture)', price:39.00, tag:'Hydration', family:'Nutriplenish', code:'NP-COND-D'},
+        {name:'Nutriplenish Leave-In Conditioner', price:36.00, tag:'Heat protect', family:'Nutriplenish', code:'NP-LEAVE'},
+        {name:'Scalp Solutions Exfoliating Scalp Treatment', price:52.00, tag:'Scalp care', family:'Scalp Solutions', code:'SS-EXF'},
+        {name:'Scalp Solutions Balancing Shampoo', price:36.00, tag:'Scalp care', family:'Scalp Solutions', code:'SS-SHAM'},
+        {name:'Smooth Infusion Perfect Blow Dry', price:37.00, tag:'Frizz control', family:'Smooth Infusion', code:'SI-PBD'},
+        {name:'Be Curly Curl Enhancer', price:30.00, tag:'Curls', family:'Be Curly', code:'BC-ENH'},
+        {name:'Air Control Light Hold Hair Spray', price:34.00, tag:'Finish', family:'Styling', code:'AC-HSPR'},
+        {name:'Heat Relief Thermal Protector & Conditioner', price:32.00, tag:'Heat protect', family:'Styling', code:'HR-THM'}];
+    const CART = [];
+
+    function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+    function toast(msg){ const t = document.createElement('div'); t.textContent = msg;
+      t.style.position='fixed'; t.style.bottom='20px'; t.style.left='50%'; t.style.transform='translateX(-50%)';
+      t.style.background='#111'; t.style.color='#fff'; t.style.padding='12px 16px'; t.style.borderRadius='10px';
+      t.style.boxShadow='var(--shadow)'; t.style.zIndex='9999'; t.style.fontWeight='600'; document.body.appendChild(t);
+      setTimeout(()=>{ t.remove(); }, 1500); }
+    function copy(){ const input = document.getElementById('refLink'); input.select(); input.setSelectionRange(0, 99999); document.execCommand('copy'); toast('Referral link copied'); }
+    function join(e){ e.preventDefault(); document.getElementById('join-success').classList.remove('hidden'); toast('Welcome to Ruiz Rewards!'); return false; }
+
+    function render(){
+      const fam = document.getElementById('filter').value;
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      PRODUCTS.filter(p => fam==='All' || p.family===fam).forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product';
+        card.innerHTML = `
+          <div class="ph">${p.family.toUpperCase()}</div>
+          <div class="body">
+            <div><strong>${p.name}</strong></div>
+            <div class="price">$${p.price.toFixed(2)}</div>
+            <div class="pill">${p.tag}</div>
+          </div>
+          <button class="add" onclick="addToCart('${p.code}')">Add to Bag</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(code){
+      const p = PRODUCTS.find(x=>x.code===code);
+      const existing = CART.find(x=>x.code===code);
+      if(existing) existing.qty += 1; else CART.push({code:p.code, name:p.name, price:p.price, qty:1});
+      document.getElementById('cart-count').textContent = CART.reduce((a,b)=>a+b.qty,0);
+      toast('Added ' + p.name);
+    }
+
+    function openCart(){ document.getElementById('cart-modal').style.display='flex'; renderCart(); }
+    function closeCart(){ document.getElementById('cart-modal').style.display='none'; }
+    function clearCart(){
+      CART.length = 0; renderCart(); document.getElementById('cart-count').textContent = 0;
+    }
+    function renderCart(){
+      const tb = document.querySelector('#cart-table tbody');
+      tb.innerHTML = '';
+      let subtotal = 0;
+      CART.forEach((item,i)=>{
+        const line = item.price*item.qty; subtotal += line;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.code}</td>
+          <td class="right">$${item.price.toFixed(2)}</td>
+          <td class="right">
+            <button onclick="chg(${i},-1)">-</button>
+            <span style="display:inline-block; width:24px; text-align:center">${item.qty}</span>
+            <button onclick="chg(${i},1)">+</button>
+          </td>
+          <td class="right">$${line.toFixed(2)}</td>
+          <td class="right"><button onclick="del(${i})">Remove</button></td>`;
+        tb.appendChild(tr);
+      });
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+    }
+    function chg(i,delta){
+      CART[i].qty += delta; if(CART[i].qty<=0) CART.splice(i,1);
+      document.getElementById('cart-count').textContent = CART.reduce((a,b)=>a+b.qty,0);
+      renderCart();
+    }
+    function del(i){ CART.splice(i,1); document.getElementById('cart-count').textContent = CART.reduce((a,b)=>a+b.qty,0); renderCart(); }
+
+    function createTicket(printNow){
+      const name = document.getElementById('guest-name').value||'Guest';
+      const phone = document.getElementById('guest-phone').value||'';
+      const stylist = document.getElementById('stylist').value||'';
+      const chair = document.getElementById('chair').value||'';
+      const items = CART.map(i=>`<tr><td>${i.qty}×</td><td>${i.name}</td><td class='right'>$${(i.price*i.qty).toFixed(2)}</td></tr>`).join('');
+      const total = CART.reduce((s,i)=>s+i.qty*i.price,0).toFixed(2);
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <html><head><meta charset='UTF-8'><title>Pickup Ticket</title>
+        <style>
+          body{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; padding:20px; }
+          .box{ max-width:640px; margin:0 auto; border:1px dashed #111; padding:16px }
+          h2{ margin:0 0 8px 0 }
+          table{ width:100%; border-collapse:collapse; margin-top:10px }
+          td{ padding:6px 0; border-bottom:1px solid #eee }
+          .right{ text-align:right }
+          .meta{ color:#5a5a5a; font-size:14px }
+          .print{ margin-top:12px }
+        </style></head><body>
+        <div class='box'>
+          <h2>Ruiz Salon — Pickup Ticket</h2>
+          <div class='meta'>Name: <strong>${name}</strong> &nbsp; | &nbsp; Phone: <strong>${phone}</strong></div>
+          <div class='meta'>Stylist: <strong>${stylist}</strong> &nbsp; | &nbsp; Chair: <strong>${chair}</strong></div>
+          <table>${items}</table>
+          <div class='right' style='margin-top:8px; font-weight:700;'>Subtotal: $${total}</div>
+          <div class='meta' style='margin-top:8px'>Front desk: bag items, apply any promos at POS, and attach this ticket to the order.</div>
+          <button class='print' onclick='window.print()'>Print</button>
+        </div>
+        </body></html>`);
+      win.document.close();
+      if(printNow) win.onload = ()=>win.print();
+    }
+
+    render();
+  </script>
+  <script>
+   // Optional redirect handler if captive portal allows redirect
+if (window.location.hostname === "192.168.1.1" || window.location.hostname === "router.local") {
+    window.location.href = "https://salon-wifi-portal-3.vercel.app";
+}
+  </script>
+ </body>
+</html>
